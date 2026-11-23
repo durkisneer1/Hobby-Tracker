@@ -49,7 +49,8 @@ async fn create(
     State(ctx): State<AppContext>,
     Json(params): Json<CreateIssue>,
 ) -> Result<Response> {
-    if params.title.trim().is_empty() {
+    let title = params.title.trim();
+    if title.is_empty() {
         return Ok((
             StatusCode::BAD_REQUEST,
             Json(serde_json::json!({
@@ -60,7 +61,7 @@ async fn create(
     }
 
     let item = ActiveModel {
-        title: Set(params.title.trim().to_string()),
+        title: Set(title.to_string()),
         description: Set(params.description),
         ..Default::default()
     };
@@ -79,9 +80,21 @@ async fn update(
         return Ok(not_found("issue not found"));
     };
 
+    let title = params.title.trim();
+    if title.is_empty() {
+        return Ok((
+            StatusCode::BAD_REQUEST,
+            Json(serde_json::json!({
+                "error": "Title must contain non-whitespace characters."
+            })),
+        )
+            .into_response());
+    }
+
     let mut item = model.into_active_model();
-    item.title = Set(params.title);
+    item.title = Set(title.to_string());
     item.description = Set(params.description);
+    item.completed = Set(params.completed);
     let item = item.update(&ctx.db).await?;
 
     Ok(Json(IssueDto::from(item)).into_response())

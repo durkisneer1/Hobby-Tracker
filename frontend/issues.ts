@@ -20,7 +20,7 @@ interface IssuePage {
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
   submitButton.disabled = true;
-  createMessage.textContent = "Creating…";
+  createMessage.textContent = "Creating...";
 
   try {
     // Send the form values to POST /api/issues.

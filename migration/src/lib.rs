@@ -4,6 +4,7 @@ pub use sea_orm_migration::prelude::*;
 mod m20220101_000001_users;
 
 mod m20261113_075322_issues;
+mod m20261121_181530_add_completed_to_issues;
 pub struct Migrator;
 
 #[async_trait::async_trait]
@@ -12,6 +13,7 @@ impl MigratorTrait for Migrator {
         vec![
             Box::new(m20220101_000001_users::Migration),
             Box::new(m20261113_075322_issues::Migration),
+            Box::new(m20261121_181530_add_completed_to_issues::Migration),
             // inject-above (do not remove this comment)
         ]
     }

@@ -4,11 +4,27 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title></title>
+    <link href="styles.css" rel="stylesheet" />
   </head>
   <body>
     <h1 id="issue-title"></h1>
-    <p id="issue-description"></p>
     <p id="status" role="status"></p>
+
+    <form id="save-issue">
+      <label for="new-title">Title:</label>
+      <input id="new-title" name="title" required />
+      <br />
+      <label for="new-description">Description:</label>
+      <textarea id="new-description" name="description"></textarea>
+      <br />
+      <div style="display: flex;">
+        <input type="checkbox" id="completed" name="completed">
+        <label for="completed">Completed</label>
+      </div>
+      <br />
+      <button type="submit" id="save-btn">Save</button>
+      <p id="save-message" role="status"></p>
+    </form>
 
     <a href="/static/issues.html" id="btn-back">Go Back</button>
 

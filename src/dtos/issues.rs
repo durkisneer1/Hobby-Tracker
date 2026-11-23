@@ -7,6 +7,7 @@ pub struct IssueDto {
     pub id: i64,
     pub title: String,
     pub description: Option<String>,
+    pub completed: bool,
     #[ts(type = "string")]
     pub created_at: DateTimeWithTimeZone,
     #[ts(type = "string")]
@@ -19,6 +20,7 @@ impl From<crate::models::_entities::issues::Model> for IssueDto {
             id: m.id,
             title: m.title,
             description: m.description,
+            completed: m.completed,
             created_at: m.created_at,
             updated_at: m.updated_at,
         }
@@ -35,4 +37,5 @@ pub struct CreateIssue {
 pub struct UpdateIssue {
     pub title: String,
     pub description: Option<String>,
+    pub completed: bool,
 }

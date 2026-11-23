@@ -19,3 +19,4 @@ target/
 *.sqlite-*
 
 node_modules/
+.pnpm-store/
