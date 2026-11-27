@@ -6,8 +6,10 @@ const saveForm = document.querySelector("#save-issue");
 const inputTitle = document.querySelector("#new-title");
 const textDescription = document.querySelector("#new-description");
 const chkBoxCompleted = document.querySelector('#completed[type="checkbox"]');
-const btnSubmit = document.querySelector('#save-btn[type="submit"]');
+const btnSave = document.querySelector('#save-btn[type="submit"]');
 const saveMsg = document.querySelector("#save-message");
+const btnDelete = document.querySelector("#delete-btn");
+const deleteMsg = document.querySelector("#delete-message");
 async function getIdParam() {
     // Read issue id from url
     const url = new URL(document.location.href);
@@ -18,13 +20,46 @@ async function getIdParam() {
     pageTitle.textContent = "Hobby Tracker - Not Selected";
     return null;
 }
-saveForm.addEventListener("submit", async (event) => {
-    event.preventDefault();
-    btnSubmit.disabled = true;
-    saveMsg.textContent = "Saving...";
+btnDelete.addEventListener("click", async (_event) => {
     const issueId = await getIdParam();
     if (issueId === null)
         return;
+    if (!window.confirm("Are you sure you want to delete this issue?")) {
+        return;
+    }
+    btnDelete.disabled = true;
+    btnSave.disabled = true;
+    deleteMsg.textContent = "Deleting...";
+    try {
+        const response = await fetch(`/api/issues/${issueId}`, {
+            method: "DELETE",
+        });
+        if (!response.ok) {
+            if (response.status == 404) {
+                window.location.reload();
+            }
+            const problem = await response.json();
+            throw new Error(problem.error ?? `HTTP ${response.status}`);
+        }
+        window.location.href = "/static/issues.html";
+    }
+    catch (error) {
+        const detail = error instanceof Error ? error.message : String(error);
+        deleteMsg.textContent = detail;
+    }
+    finally {
+        btnDelete.disabled = false;
+        btnSave.disabled = false;
+    }
+});
+saveForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const issueId = await getIdParam();
+    if (issueId === null)
+        return;
+    btnSave.disabled = true;
+    btnDelete.disabled = true;
+    saveMsg.textContent = "Saving...";
     try {
         const response = await fetch(`/api/issues/${issueId}`, {
             method: "PUT",
@@ -50,11 +85,11 @@ saveForm.addEventListener("submit", async (event) => {
         saveMsg.textContent = detail;
     }
     finally {
-        btnSubmit.disabled = false;
+        btnSave.disabled = false;
+        btnDelete.disabled = true;
     }
 });
 async function displayIssue() {
-    saveForm.hidden = true;
     statusMsg.textContent = "Loading...";
     const issueId = await getIdParam();
     if (issueId === null)

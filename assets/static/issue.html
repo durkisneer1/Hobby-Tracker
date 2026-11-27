@@ -10,7 +10,7 @@
     <h1 id="issue-title"></h1>
     <p id="status" role="status"></p>
 
-    <form id="save-issue">
+    <form id="save-issue" hidden>
       <label for="new-title">Title:</label>
       <input id="new-title" name="title" required />
       <br />
@@ -24,6 +24,9 @@
       <br />
       <button type="submit" id="save-btn">Save</button>
       <p id="save-message" role="status"></p>
+
+      <button id="delete-btn" type="button">Delete</button>
+      <p id="delete-message" role="status"></p>
     </form>
 
     <a href="/static/issues.html" id="btn-back">Go Back</button>
