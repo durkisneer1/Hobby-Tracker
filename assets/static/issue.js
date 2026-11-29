@@ -86,7 +86,7 @@ saveForm.addEventListener("submit", async (event) => {
     }
     finally {
         btnSave.disabled = false;
-        btnDelete.disabled = true;
+        btnDelete.disabled = false;
     }
 });
 async function displayIssue() {

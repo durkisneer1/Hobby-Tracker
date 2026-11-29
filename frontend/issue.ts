@@ -101,7 +101,7 @@ saveForm.addEventListener("submit", async (event) => {
         saveMsg.textContent = detail;
     } finally {
         btnSave.disabled = false;
-        btnDelete.disabled = true;
+        btnDelete.disabled = false;
     }
 });
 
