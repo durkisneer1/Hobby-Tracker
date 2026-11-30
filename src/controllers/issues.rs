@@ -54,7 +54,7 @@ async fn create(
         return Ok((
             StatusCode::BAD_REQUEST,
             Json(serde_json::json!({
-                "error": "Title must contain non-whitespace characters."
+                "error": "Issue title must contain non-whitespace characters."
             })),
         )
             .into_response());
@@ -85,7 +85,7 @@ async fn update(
         return Ok((
             StatusCode::BAD_REQUEST,
             Json(serde_json::json!({
-                "error": "Title must contain non-whitespace characters."
+                "error": "Issue title must contain non-whitespace characters."
             })),
         )
             .into_response());
